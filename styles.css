@@ -553,6 +553,99 @@ body { top: 0 !important; }
     gap: 4rem; align-items: start;
 }
 
+/* Gallery Card Image Enhancements */
+.gallery-img-container {
+    aspect-ratio: 16/9;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-bottom: 3px solid var(--gold);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-card:hover .gallery-img {
+    transform: scale(1.05);
+}
+
+/* Zoom Modal Overlay Styles */
+.zoom-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 6, 2, 0.95);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zoom-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.zoom-modal-content-wrapper {
+    max-width: 90%;
+    max-height: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.zoom-modal-img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 4px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    touch-action: pinch-zoom;
+}
+
+.zoom-modal.active .zoom-modal-img {
+    transform: scale(1);
+}
+
+.zoom-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: var(--cream);
+    font-size: 2.5rem;
+    font-weight: 300;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    z-index: 10000;
+}
+
+.zoom-modal-close:hover {
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
 .live-badge {
     display: inline-flex; align-items: center; gap: 7px;
     font-family: 'Oswald', sans-serif;

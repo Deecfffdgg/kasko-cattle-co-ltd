@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCompanyProfile, imageCdn } from '../utils/dataAdapter';
+
+const profile = await getCompanyProfile();
+
+const heroBg = imageCdn('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=1920&q=95', 1920, 95);
+const rawFeatureImageUrl = profile.featureImageUrl || '';
+const featureImageUrl = rawFeatureImageUrl.startsWith('//') ? `https:${rawFeatureImageUrl}` : rawFeatureImageUrl;
+const aboutMainBg = imageCdn(featureImageUrl || 'https://images.unsplash.com/photo-1570637853735-a29c1d01ef69?w=1200&q=95', 1200, 95);
+---
+
+<Layout activePage="home">
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero" style={`background: linear-gradient(150deg, rgba(20,8,3,0.88) 0%, rgba(42,64,24,0.75) 60%, rgba(61,31,13,0.82) 100%), url(${heroBg}) center/cover no-repeat fixed;`}>
+    <div class="hero-content">
+        <div class="hero-badge">🏆 &nbsp; 2003 Calgary Stampede Farm Family of the Year</div>
+        <h1 class="hero-title">
+            Alberta's Finest<br>
+            <em>Cattle Heritage</em>
+        </h1>
+        <p class="hero-sub">
+            Family-owned custom cattle feeding &amp; farming since 1979.
+            Four feedlots · 45,000 head capacity · 70+ dedicated team members.
+        </p>
+        <div class="hero-ctas">
+            <a href="/about" class="btn-primary">Discover Our Story</a>
+            <a href="/careers" class="btn-outline">Join Our Team</a>
+        </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ═══════════════ STATS ═══════════════ -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <span class="stat-num">45K+</span>
+        <span class="stat-label">Head Capacity</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num">70+</span>
+        <span class="stat-label">Team Members</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Feedlot Locations</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num">45+</span>
+        <span class="stat-label">Years of Excellence</span>
+    </div>
+</div>
+
+<!-- ═══════════════ ABOUT (preview) ═══════════════ -->
+<section id="about" class="section">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <span class="section-label">Our Heritage</span>
+                <h2 class="section-title" set:html={profile.heading.replace(' — ', '<br><em>') + '</em>'} />
+                <div class="divider"></div>
+                <div set:html={profile.descriptionHtml} />
+                <div class="award-box">
+                    <div class="award-title">🏆 Calgary Stampede Farm Family of the Year — 2003</div>
+                    <p>One of Alberta agriculture's most distinguished honors, recognizing the Kasko family's commitment to excellence, innovation, and leadership in the Canadian cattle industry.</p>
+                </div>
+                <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+                    <a href="/about" class="btn-primary" style="margin-top:1.5rem;">Read Our Full Story</a>
+                    <a href="https://www.kaskocattle.com" target="_blank" class="website-pill">✓ kaskocattle.com</a>
+                </div>
+            </div>
+
+            <div class="about-visual reveal reveal-delay-2">
+                <div class="about-img-main" style={`background: linear-gradient(160deg, rgba(36,61,20,0.5) 0%, rgba(26,11,5,0.35) 100%), url(${aboutMainBg}) center/cover;`} />
+                <div class="about-badge">
+                    <span class="yr">1979</span>
+                    <span class="yr-lbl">Est.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section id="testimonials" class="section">
+    <div class="section-inner">
+        <div class="reveal">
+            <span class="section-label">Voices from Our Team</span>
+            <h2 class="section-title">Words from <em>Our People</em></h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="testi-grid">
+            <div class="testi-card reveal">
+                <p class="testi-quote">"We produce beef in the best manner we can to provide beef that is healthy, safe and tasty. It's a message I'm proud to send home with every customer we serve."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">RK</div>
+                    <div>
+                        <div class="testi-name">Ryan Kasko</div>
+                        <div class="testi-role">CEO / General Manager</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal reveal-delay-1">
+                <p class="testi-quote">"We've built this business on taking care of customers and their cattle. That commitment has been our guiding principle from day one — and it's what keeps people coming back year after year."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">LK</div>
+                    <div>
+                        <div class="testi-name">Les Kasko</div>
+                        <div class="testi-role">Founder</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal reveal-delay-2">
+                <p class="testi-quote">"Our team is what makes this operation special. Every day we strive to improve and to lead the Alberta beef industry with integrity, passion, and genuine care for our animals."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">GK</div>
+                    <div>
+                        <div class="testi-name">Greg Kasko</div>
+                        <div class="testi-role">Home Lot Manager</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Reviews -->
+        <div class="reviews-badge reveal">
+            <span class="r-label">Google Reviews</span>
+            <div class="r-score">4.6</div>
+            <div class="r-stars">★★★★½</div>
+            <div class="r-count">Based on 11 verified Google reviews</div>
+            <a href="https://www.google.com/maps/search/Kasko+Cattle+Co+Ltd+Coaldale+Alberta/" target="_blank" class="r-btn">Read Reviews on Google →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ CONTACT STRIP ═══════════════ -->
+<section id="contact">
+    <span class="c-label">Get in Touch</span>
+    <h2>Ready to Work <em>Together?</em></h2>
+    <p>Whether you need custom cattle feeding services, are exploring a career, or simply want to learn more — our team is here to help.</p>
+
+    <div class="contact-info-row">
+        <div class="contact-info-item">
+            <span class="c-info-label">Office &amp; Accounting</span>
+            <span class="c-info-val"><a href="tel:4033454301">(403) 345-4301</a></span>
+        </div>
+        <div class="contact-info-item">
+            <span class="c-info-label">Email</span>
+            <span class="c-info-val"><a href="mailto:info@kaskocattle.com">info@kaskocattle.com</a></span>
+        </div>
+        <div class="contact-info-item">
+            <span class="c-info-label">Mailing Address</span>
+            <span class="c-info-val" style="font-size:1rem;">Box 1266, Coaldale, AB T1M 1N1</span>
+        </div>
+    </div>
+
+    <div class="contact-ctas">
+        <a href="mailto:info@kaskocattle.com" class="btn-primary">Send Us an Email</a>
+        <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="btn-outline">Follow on Facebook</a>
+        <a href="https://www.kaskocattle.com" target="_blank" class="btn-outline">Official Website</a>
+    </div>
+</section>
+</Layout>

@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { imageCdn } from '../utils/dataAdapter';
+
+const pageHeroBg = imageCdn('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=1920&q=95', 1920, 95);
+---
+
+<Layout activePage="careers" title="Careers — Kasko Cattle Co. Ltd." description="Join Kasko Cattle Co. — a family-owned southern Alberta cattle operation. Current openings, benefits, and how to apply.">
+<!-- ═══════════════ PAGE HERO ═══════════════ -->
+<section class="page-hero" style={`background: linear-gradient(150deg, rgba(20,8,3,0.9) 0%, rgba(42,64,24,0.78) 60%, rgba(61,31,13,0.85) 100%), url(${pageHeroBg}) center/cover no-repeat;`}>
+    <div class="ph-inner">
+        <div class="hero-badge">🤠 &nbsp; Work With Us</div>
+        <h1>Build a Career in <em>Alberta Beef</em></h1>
+        <p>Competitive wages, real growth, and a family culture — join one of southern Alberta's largest cattle operations.</p>
+    </div>
+    <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; Careers</div>
+</section>
+
+<!-- ═══════════════ CAREERS ═══════════════ -->
+<section id="careers" class="section">
+    <div class="section-inner">
+        <div class="reveal">
+            <span class="section-label">Current Opportunities</span>
+            <h2 class="section-title">Careers &amp; <em>Opportunities</em></h2>
+            <div class="divider"></div>
+            <p style="font-size:1.05rem;line-height:1.85;color:#3A2010;max-width:680px;margin-bottom:3rem;">We're a family business offering an exciting workplace with competitive wages and benefits. Join a team that takes pride in leading the Alberta beef industry.</p>
+        </div>
+
+        <div class="careers-layout">
+            <!-- Jobs Panel -->
+            <div class="jobs-panel reveal">
+                <div class="jobs-panel-header">
+                    <h3>🐄 Current Openings</h3>
+                    <span class="live-badge"><span class="live-dot"></span> Source: Facebook / Company</span>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-title">Cattle Feedlot Worker</div>
+                    <div class="job-meta">
+                        <span>📍 Coaldale, AB</span>
+                        <span>💼 Full-time</span>
+                        <span>🐄 Livestock</span>
+                    </div>
+                    <p class="job-desc">Responsible for daily cattle care, feeding, health monitoring, and general feedlot maintenance. Prior experience in agriculture an asset but not required — we train motivated people.</p>
+                    <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="job-apply">View &amp; Apply on Facebook →</a>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-title">Equipment Operator</div>
+                    <div class="job-meta">
+                        <span>📍 Southern Alberta</span>
+                        <span>💼 Full-time</span>
+                        <span>🚜 Agricultural</span>
+                    </div>
+                    <p class="job-desc">Operating farm equipment for silage production, feed mixing, and general farm operations across multiple feedlot locations.</p>
+                    <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="job-apply">View &amp; Apply on Facebook →</a>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-title">General Farm Labour</div>
+                    <div class="job-meta">
+                        <span>📍 Coaldale / Taber / Raymond</span>
+                        <span>💼 Seasonal &amp; Full-time</span>
+                    </div>
+                    <p class="job-desc">Various seasonal and permanent positions available across all four feedlot locations. Great entry point into a growing agricultural operation.</p>
+                    <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="job-apply">View &amp; Apply on Facebook →</a>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-title">Feedlot Pen Rider</div>
+                    <div class="job-meta">
+                        <span>📍 Multiple Locations</span>
+                        <span>💼 Full-time</span>
+                        <span>🐎 Horsemanship Asset</span>
+                    </div>
+                    <p class="job-desc">Daily pen checking, identifying and treating sick cattle, working closely with our veterinary team to maintain herd health across all lots.</p>
+                    <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="job-apply">View &amp; Apply on Facebook →</a>
+                </div>
+
+                <div class="jobs-footer">
+                    <p>For the most current postings, check our official Facebook page or email us directly. We post new opportunities regularly.</p>
+                    <div class="jobs-footer-btns">
+                        <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="btn-primary" style="font-size:0.72rem;padding:0.75rem 1.4rem;">View on Facebook</a>
+                        <a href="mailto:info@kaskocattle.com?subject=Job Application — Kasko Cattle Co." class="btn-outline" style="font-size:0.72rem;padding:0.75rem 1.4rem;color:var(--brown);border-color:var(--saddle);">Email Your Resume</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Join -->
+            <div class="why-join reveal reveal-delay-2">
+                <h3>Why Join <em style="font-style:italic;color:var(--amber)">Kasko Cattle?</em></h3>
+                <div class="why-card">
+                    <h4>💰 Competitive Wages &amp; Benefits</h4>
+                    <p>We offer competitive compensation and benefits packages for all full-time employees, recognizing the vital role each team member plays in our operations.</p>
+                </div>
+                <div class="why-card">
+                    <h4>🌾 Dynamic Work Environment</h4>
+                    <p>Work with one of southern Alberta's largest cattle operations. No two days are alike in our fast-paced, rewarding feedlot environment.</p>
+                </div>
+                <div class="why-card">
+                    <h4>👨‍👩‍👧‍👦 Family Culture</h4>
+                    <p>100% family-owned since 1979. We treat every employee with respect and invest in long-term relationships with our team.</p>
+                </div>
+                <div class="why-card">
+                    <h4>📈 Real Growth Paths</h4>
+                    <p>With four locations and a growing operation, motivated team members have real opportunities to advance into leadership roles.</p>
+                </div>
+
+                <div class="apply-box">
+                    <p>Ready to apply? Send your resume directly to our team — we'd love to connect.</p>
+                    <div class="contact-row">
+                        <span class="contact-label">📧 Email Us</span>
+                        <span class="contact-val">
+                            <a href="mailto:info@kaskocattle.com?subject=Job Application">info@kaskocattle.com</a>
+                        </span>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-label">📞 Call Office</span>
+                        <span class="contact-val">
+                            <a href="tel:4033454301">(403) 345-4301</a>
+                        </span>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-label">📮 Mailing Address</span>
+                        <span class="contact-val" style="color:rgba(245,232,204,0.7);font-size:0.88rem;">Box 1266, Coaldale, AB T1M 1N1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ CONTACT STRIP ═══════════════ -->
+<section id="contact">
+    <span class="c-label">Get in Touch</span>
+    <h2>Questions About <em>Joining?</em></h2>
+    <p>Reach out anytime — whether you're ready to apply or simply want to learn more about working at Kasko Cattle, our team is here to help.</p>
+
+    <div class="contact-info-row">
+        <div class="contact-info-item">
+            <span class="c-info-label">Office &amp; Accounting</span>
+            <span class="c-info-val"><a href="tel:4033454301">(403) 345-4301</a></span>
+        </div>
+        <div class="contact-info-item">
+            <span class="c-info-label">Email</span>
+            <span class="c-info-val"><a href="mailto:info@kaskocattle.com">info@kaskocattle.com</a></span>
+        </div>
+        <div class="contact-info-item">
+            <span class="c-info-label">Mailing Address</span>
+            <span class="c-info-val" style="font-size:1rem;">Box 1266, Coaldale, AB T1M 1N1</span>
+        </div>
+    </div>
+
+    <div class="contact-ctas">
+        <a href="mailto:info@kaskocattle.com?subject=Job Application — Kasko Cattle Co." class="btn-primary">Email Your Resume</a>
+        <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="btn-outline">View Postings on Facebook</a>
+        <a href="/about" class="btn-outline">About Our Operation</a>
+    </div>
+</section>
+</Layout>
