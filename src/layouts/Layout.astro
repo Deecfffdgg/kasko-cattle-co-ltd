@@ -1,0 +1,162 @@
+---
+import '../styles/styles.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activePage?: 'home' | 'about' | 'careers';
+}
+
+const { 
+  title = "Kasko Cattle Co. Ltd. — Alberta's Premier Custom Cattle Feeding", 
+  description = "Kasko Cattle Co. Ltd. is a family-owned custom cattle feeding and farming business in Coaldale, Alberta. Est. 1979. 4 feedlots, 45,000 head capacity.", 
+  activePage 
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;1,400&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header id="main-header">
+    <a href="/" class="logo">
+        <div class="logo-icon">🐄</div>
+        <div>
+            <div class="logo-name">Kasko Cattle Co. Ltd.</div>
+            <div class="logo-sub">Est. 1979 · Coaldale, Alberta</div>
+        </div>
+    </a>
+
+    <nav id="main-nav">
+        <a href="/" class={activePage === 'home' ? 'active' : ''}>Home</a>
+        <a href="/about" class={activePage === 'about' ? 'active' : ''}>About</a>
+        <a href="/about#team">Team</a>
+        <a href="/about#locations">Locations</a>
+        <a href="/about#gallery">Gallery</a>
+        <a href="/careers" class={activePage === 'careers' ? 'active' : ''}>Careers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-right">
+        <div id="google_translate_element"></div>
+        <button class="hamburger" onclick="toggleNav()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<slot />
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <div class="f-brand-name">Kasko Cattle Co. Ltd.</div>
+                <span class="f-brand-sub">Est. 1979 · Coaldale, Alberta, Canada</span>
+                <p class="f-brand-desc">A 100% family-owned custom cattle feeding and farming business proudly serving southern Alberta for over 45 years. Four feedlots · 45,000 head capacity · 70+ team members. 2003 Calgary Stampede Farm Family of the Year.</p>
+                <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="f-fb-link">📘 facebook.com/kaskocattle</a>
+            </div>
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/about#team">Our Team</a></li>
+                    <li><a href="/about#locations">Locations</a></li>
+                    <li><a href="/about#gallery">Gallery</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Locations</h4>
+                <ul>
+                    <li><a href="/about#locations">Home Lot — Coaldale</a></li>
+                    <li><a href="/about#locations">North Lot — Coaldale</a></li>
+                    <li><a href="/about#locations">Sandy Hill — Taber</a></li>
+                    <li><a href="/about#locations">HWY 52 — Raymond</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:4033454301">📞 (403) 345-4301</a></li>
+                    <li><a href="tel:4037563434">📠 (403) 756-3434</a></li>
+                    <li><a href="mailto:info@kaskocattle.com">📧 info@kaskocattle.com</a></li>
+                    <li style="color:rgba(245,232,204,0.55);font-size:0.88rem;margin-top:0.5rem;">Box 1266<br>Coaldale, AB T1M 1N1<br>Canada</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 Kasko Cattle Co. Ltd. All rights reserved. · <a href="https://www.kaskocattle.com" target="_blank">kaskocattle.com</a></p>
+            <p>Custom Cattle Feeding &amp; Farming · Coaldale, Alberta · Canada</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Google Translate script load -->
+<script is:inline src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+
+<script is:inline>
+    /* ── Google Translate ── */
+    window.googleTranslateElementInit = function() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,fr',
+            autoDisplay: false,
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    };
+
+    /* ── Mobile nav ── */
+    window.toggleNav = function() {
+        document.getElementById('main-nav').classList.toggle('open');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('#main-nav a').forEach(a => {
+            a.addEventListener('click', () => document.getElementById('main-nav').classList.remove('open'));
+        });
+
+        /* ── Scroll reveal ── */
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealObs.observe(el));
+    });
+
+    /* ── Sticky header shrink ── */
+    window.addEventListener('scroll', () => {
+        const h = document.getElementById('main-header');
+        if (!h) return;
+        if (window.scrollY > 100) {
+            h.style.height = '60px';
+            h.style.background = 'rgba(12, 4, 2, 0.99)';
+        } else {
+            h.style.height = '72px';
+            h.style.background = 'rgba(26, 11, 5, 0.97)';
+        }
+    }, { passive: true });
+</script>
+
+</body>
+</html>
