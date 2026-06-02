@@ -1,0 +1,394 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCompanyProfile, imageCdn } from '../utils/dataAdapter';
+
+const profile = await getCompanyProfile();
+
+const pageHeroBg = imageCdn('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=1920&q=95', 1920, 95);
+const rawFeatureImageUrl = profile.featureImageUrl || '';
+const featureImageUrl = rawFeatureImageUrl.startsWith('//') ? `https:${rawFeatureImageUrl}` : rawFeatureImageUrl;
+const aboutMainBg = imageCdn(featureImageUrl || 'https://images.unsplash.com/photo-1570637853735-a29c1d01ef69?w=1000&q=95', 1000, 95);
+---
+
+<Layout activePage="about" title="About & Operations — Kasko Cattle Co. Ltd." description="The Kasko family heritage, our team, four southern Alberta feedlot locations, and a live look at life on the operation.">
+<!-- ═══════════════ PAGE HERO ═══════════════ -->
+<section class="page-hero" style={`background: linear-gradient(150deg, rgba(20,8,3,0.9) 0%, rgba(42,64,24,0.78) 60%, rgba(61,31,13,0.85) 100%), url(${pageHeroBg}) center/cover no-repeat;`}>
+    <div class="ph-inner">
+        <div class="hero-badge">🌾 &nbsp; Our Heritage &amp; Operations</div>
+        <h1>About <em>Kasko Cattle</em></h1>
+        <p>Four generations of know-how, one family, and a 45-year commitment to leading the Alberta beef industry.</p>
+    </div>
+    <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; About &amp; Operations</div>
+</section>
+
+<!-- ═══════════════ ABOUT (full) ═══════════════ -->
+<section id="about" class="section">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <span class="section-label">Our Story</span>
+                <h2 class="section-title" set:html={profile.heading.replace(' — ', '<br><em>') + '</em>'} />
+                <div class="divider"></div>
+                <div set:html={profile.descriptionHtml} />
+                <div class="award-box">
+                    <div class="award-title">🏆 Calgary Stampede Farm Family of the Year — 2003</div>
+                    <p>One of Alberta agriculture's most distinguished honors, recognizing the Kasko family's commitment to excellence, innovation, and leadership in the Canadian cattle industry.</p>
+                </div>
+                <a href="https://www.kaskocattle.com" target="_blank" class="website-pill">✓ Official Website: kaskocattle.com</a>
+            </div>
+
+            <div class="about-visual reveal reveal-delay-2">
+                <div class="about-img-main" style={`background: linear-gradient(160deg, rgba(36,61,20,0.5) 0%, rgba(26,11,5,0.35) 100%), url(${aboutMainBg}) center/cover;`} />
+                <div class="about-badge">
+                    <span class="yr">1979</span>
+                    <span class="yr-lbl">Est.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ TEAM ═══════════════ -->
+<section id="team" class="section">
+    <div class="section-inner">
+        <div class="reveal">
+            <span class="section-label">The People Behind the Brand</span>
+            <h2 class="section-title">Meet <em>Our Team</em></h2>
+            <div class="divider"></div>
+            <p style="max-width:640px;line-height:1.85;color:#3A2010;margin-bottom:3rem;font-size:1.02rem;">Kasko Cattle is 100% family-owned and operated. Our dedicated team across four locations brings passion, expertise, and generations of agricultural knowledge to every operation.</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card reveal">
+                <div class="team-avatar">LK</div>
+                <div class="team-name">Les Kasko</div>
+                <div class="team-role">Founder &amp; Patriarch</div>
+                <p class="team-desc">Founded Kasko Cattle in 1979 with a vision for custom cattle feeding in southern Alberta. The driving force behind a 45-year family legacy.</p>
+            </div>
+            <div class="team-card reveal reveal-delay-1">
+                <div class="team-avatar">RK</div>
+                <div class="team-name">Ryan Kasko</div>
+                <div class="team-role">CEO / General Manager</div>
+                <p class="team-desc">University of Lethbridge — Business. Grew up near Lethbridge and leads all strategic and operational direction for Kasko Cattle Co.</p>
+            </div>
+            <div class="team-card reveal reveal-delay-2">
+                <div class="team-avatar">GK</div>
+                <div class="team-name">Greg Kasko</div>
+                <div class="team-role">Home Lot Manager</div>
+                <p class="team-desc">
+                    Manages day-to-day Home Lot operations near Coaldale.<br>
+                    📞 <a href="tel:4037957164">(403) 795-7164</a>
+                </p>
+            </div>
+            <div class="team-card reveal reveal-delay-3">
+                <div class="team-avatar">TL</div>
+                <div class="team-name">Todd Lang</div>
+                <div class="team-role">Sandy Hill Yard Manager</div>
+                <p class="team-desc">Son-in-law of the Kasko family. Manages the Sandy Hill feedlot near Taber, Alberta with expertise in large-scale cattle operations.</p>
+            </div>
+            <div class="team-card reveal">
+                <div class="team-avatar">TI</div>
+                <div class="team-name">Timothy</div>
+                <div class="team-role">North Lot Manager</div>
+                <p class="team-desc">
+                    Oversees the North Lot operations near Coaldale, AB.<br>
+                    📞 <a href="tel:4039770528">(403) 977-0528</a>
+                </p>
+            </div>
+            <div class="team-card reveal reveal-delay-1">
+                <div class="team-avatar">RO</div>
+                <div class="team-name">Rodolfo</div>
+                <div class="team-role">Sandy Hill — Site Lead</div>
+                <p class="team-desc">
+                    On-site lead for Sandy Hill operations.<br>
+                    📞 <a href="tel:4039296428">(403) 929-6428</a>
+                </p>
+            </div>
+            <div class="team-card reveal reveal-delay-2">
+                <div class="team-avatar">TR</div>
+                <div class="team-name">Travis</div>
+                <div class="team-role">HWY 52 + NFR Manager</div>
+                <p class="team-desc">
+                    Oversees the historic HWY 52 Beef Producers and NFR lots east of Raymond, AB.<br>
+                    📞 <a href="tel:4039150342">(403) 915-0342</a>
+                </p>
+            </div>
+            <div class="team-card reveal reveal-delay-3">
+                <div class="team-avatar">SK</div>
+                <div class="team-name">Shannon Kasko</div>
+                <div class="team-role">Financial Reporting</div>
+                <p class="team-desc">Manages all financial reporting and accounting for Kasko Cattle's multi-lot operations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ LOCATIONS ═══════════════ -->
+<section id="locations" class="section">
+    <div class="section-inner">
+        <div class="reveal">
+            <span class="section-label">Find Us</span>
+            <h2 class="section-title" style="color:var(--cream)">Our <em>Four Locations</em></h2>
+            <div class="divider"></div>
+            <p style="color:rgba(245,232,204,0.78);max-width:600px;line-height:1.85;margin-bottom:2rem;font-size:1rem;">
+                Four strategically located feedlots across southern Alberta — providing comprehensive custom cattle feeding services throughout the region.
+            </p>
+        </div>
+
+        <div class="locations-grid">
+            <!-- HOME LOT -->
+            <div class="loc-card reveal">
+                <iframe class="loc-map"
+                    src="https://maps.google.com/maps?q=Kasko+Cattle+Home+Lot+Coaldale+Alberta+Canada&output=embed&z=14"
+                    loading="lazy" title="Home Lot — Coaldale, AB"></iframe>
+                <div class="loc-info">
+                    <div class="loc-name">🏠 Home Lot</div>
+                    <div class="loc-mgr">Manager: Greg Kasko · (403) 795-7164</div>
+                    <div class="loc-details">
+                        202066 Township Road 9-4 (Blue Sign)<br>
+                        <strong style="color:var(--gold)">Coaldale, AB T1M 1N1</strong><br>
+                        📞 Office: <a href="tel:4033454301">(403) 345-4301</a><br>
+                        📧 <a href="mailto:info@kaskocattle.com">info@kaskocattle.com</a>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Kasko+Cattle+Coaldale+Alberta/" target="_blank" class="loc-btn">→ Open in Google Maps</a>
+                </div>
+            </div>
+
+            <!-- NORTH LOT -->
+            <div class="loc-card reveal reveal-delay-1">
+                <iframe class="loc-map"
+                    src="https://maps.google.com/maps?q=Coaldale+Alberta+Canada+feedlot+north&output=embed&z=12"
+                    loading="lazy" title="North Lot — Coaldale, AB"></iframe>
+                <div class="loc-info">
+                    <div class="loc-name">⬆️ North Lot</div>
+                    <div class="loc-mgr">Manager: Timothy · (403) 977-0528</div>
+                    <div class="loc-details">
+                        Range Road 20-4, Blue Sign 100037<br>
+                        <strong style="color:var(--gold)">Coaldale, AB</strong><br>
+                        📞 <a href="tel:4039770528">(403) 977-0528</a>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Coaldale+Alberta+feedlot/" target="_blank" class="loc-btn">→ Open in Google Maps</a>
+                </div>
+            </div>
+
+            <!-- SANDY HILL -->
+            <div class="loc-card reveal reveal-delay-2">
+                <iframe class="loc-map"
+                    src="https://maps.google.com/maps?q=Taber+Alberta+Canada+feedlot&output=embed&z=12"
+                    loading="lazy" title="Sandy Hill Yard — near Taber, AB"></iframe>
+                <div class="loc-info">
+                    <div class="loc-name">🏜️ Sandy Hill Yard</div>
+                    <div class="loc-mgr">Manager: Rodolfo · (403) 929-6428</div>
+                    <div class="loc-details">
+                        <strong style="color:var(--gold)">Near Taber, AB</strong><br>
+                        📞 <a href="tel:4039296428">(403) 929-6428</a>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Taber+Alberta+feedlot/" target="_blank" class="loc-btn">→ Open in Google Maps</a>
+                </div>
+            </div>
+
+            <!-- HWY 52 -->
+            <div class="loc-card reveal reveal-delay-3">
+                <iframe class="loc-map"
+                    src="https://maps.google.com/maps?q=Raymond+Alberta+Canada+feedlot&output=embed&z=12"
+                    loading="lazy" title="HWY 52 Beef Producers — Raymond, AB"></iframe>
+                <div class="loc-info">
+                    <div class="loc-name">🛣️ HWY 52 Beef Producers</div>
+                    <div class="loc-mgr">Manager: Travis · (403) 915-0342</div>
+                    <div class="loc-details">
+                        <strong style="color:var(--gold)">East of Raymond, AB</strong><br>
+                        📞 <a href="tel:4039150342">(403) 915-0342</a><br>
+                        <em style="font-size:0.82rem;opacity:0.65;">Built 1967 · Capacity: 15,000+ head</em>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Raymond+Alberta+feedlot/" target="_blank" class="loc-btn">→ Open in Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<section id="gallery" class="section">
+    <div class="section-inner">
+        <div class="reveal">
+            <span class="section-label">Live Social Feed</span>
+            <h2 class="section-title">Gallery &amp; <em>Updates</em></h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="gallery-layout">
+            <div class="gallery-text reveal">
+                <span class="live-badge"><span class="live-dot"></span> Auto-updating Live Feed from Facebook</span>
+                <p style="margin-top:1.3rem;">Follow our official Facebook page for the latest from our operations — cattle updates, seasonal activity, team highlights, and news direct from our feedlots across southern Alberta.</p>
+                <p>From the feedlot floor to our irrigated fields, see what makes Kasko Cattle one of Alberta's most respected livestock operations. Our Facebook feed updates automatically whenever new content is published by our team.</p>
+
+                <div class="social-links">
+                    <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="social-link fb">
+                        📘 &nbsp; Follow on Facebook
+                    </a>
+                    <a href="https://www.kaskocattle.com" target="_blank" class="social-link web">
+                        🌐 &nbsp; kaskocattle.com
+                    </a>
+                </div>
+
+                <div class="herd-card">
+                    <strong>🐄 About Our Cattle</strong>
+                    <p>We feed primarily Hereford, Angus, and cross cattle on a diet of barley and corn silage, supplemented with alfalfa for incoming calves. Our irrigated farmland ensures a consistent, high-quality feed supply year-round — one of the reasons our customers rely on us for consistent, premium performance.</p>
+                </div>
+
+                <div style="margin-top:2rem;padding:1.5rem 1.8rem;background:var(--cream);border-left:4px solid var(--green-mid);">
+                    <strong style="font-family:'Oswald',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--brown);">📢 Stay Updated</strong>
+                    <p style="margin-top:0.7rem;font-size:0.92rem;line-height:1.72;color:#3A2010;">Our Facebook page is updated regularly with job postings, cattle photos, farm updates, and community news. Like and follow us to never miss an update.</p>
+                </div>
+            </div>
+
+            <!-- Facebook Page Plugin — auto-updates with every new post & photo -->
+            <div class="fb-feed-wrap reveal reveal-delay-2">
+                <iframe
+                    src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fkaskocattle%2F&tabs=timeline&width=500&height=720&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId="
+                    width="500"
+                    height="720"
+                    style="border:none;overflow:hidden;max-width:100%;"
+                    scrolling="no"
+                    frameborder="0"
+                    allowfullscreen="true"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- ═══════════════ CONTENTFUL IMAGES SECTION ═══════════════ -->
+        {profile.galleryImages && profile.galleryImages.length > 0 && (
+            <div style="margin-top: 5rem;">
+                <div class="reveal">
+                    <span class="section-label">Media Records</span>
+                    <h2 class="section-title">Operation <em>Photo Archive</em></h2>
+                    <div class="divider"></div>
+                    <p style="max-width:640px;line-height:1.85;color:#3A2010;margin-bottom:3rem;font-size:1.02rem;">Featured gallery assets synchronized from our digital CMS logs. These high-resolution updates showcase our ongoing work, community support, and industry-leading standard across southern Alberta.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                    {profile.galleryImages.map((img) => {
+                        const rawUrl = img.url || '';
+                        const cleanUrl = rawUrl.startsWith('//') ? `https:${rawUrl}` : rawUrl;
+                        return (
+                            <div class="gallery-card reveal" style="border-radius: 4px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transition: transform 0.3s ease; display: flex; flex-direction: column;">
+                                <div class="gallery-img-container">
+                                    <img src={imageCdn(cleanUrl, 1000, 95)} data-zoom-src={cleanUrl} alt={img.title || "Kasko Cattle Operation"} class="gallery-img strict-img-fit" />
+                                </div>
+                                {img.title && (
+                                    <div style="padding: 1.2rem; background: var(--cream); font-size: 0.88rem; font-family: 'Lora', serif; color: var(--brown-deep); line-height: 1.45; flex-grow: 1;">
+                                        {img.title}
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+        )}
+    </div>
+</section>
+
+<!-- ═══════════════ CONTACT STRIP ═══════════════ -->
+<section id="contact">
+    <span class="c-label">Get in Touch</span>
+    <h2>Ready to Work <em>Together?</em></h2>
+    <p>Whether you need custom cattle feeding services, are exploring a career, or simply want to learn more — our team is here to help.</p>
+
+    <div class="contact-info-row">
+        <div class="contact-info-item">
+            <span class="c-info-label">Office &amp; Accounting</span>
+            <span class="c-info-val"><a href="tel:4033454301">(403) 345-4301</a></span>
+        </div>
+        <div class="contact-info-item">
+            <span class="c-info-label">Email</span>
+            <span class="c-info-val"><a href="mailto:info@kaskocattle.com">info@kaskocattle.com</a></span>
+        </div>
+        <div class="contact-info-item">
+            <span class="c-info-label">Mailing Address</span>
+            <span class="c-info-val" style="font-size:1rem;">Box 1266, Coaldale, AB T1M 1N1</span>
+        </div>
+    </div>
+
+    <div class="contact-ctas">
+        <a href="mailto:info@kaskocattle.com" class="btn-primary">Send Us an Email</a>
+        <a href="/careers" class="btn-outline">View Careers</a>
+        <a href="https://www.facebook.com/kaskocattle/" target="_blank" class="btn-outline">Follow on Facebook</a>
+    </div>
+</section>
+
+<!-- Facebook SDK -->
+<div id="fb-root"></div>
+<script is:inline async defer crossorigin="anonymous"
+    src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0">
+</script>
+
+<!-- Click-to-Zoom Modal Overlay -->
+<div id="image-zoom-modal" class="zoom-modal" aria-hidden="true" role="dialog">
+    <button class="zoom-modal-close" aria-label="Close modal">&times;</button>
+    <div class="zoom-modal-content-wrapper">
+        <img class="zoom-modal-img" id="zoom-modal-img" src="" alt="Zoomed Operation View" />
+    </div>
+</div>
+
+<script is:inline>
+    const initZoomModal = () => {
+        const modal = document.getElementById('image-zoom-modal');
+        const modalImg = document.getElementById('zoom-modal-img');
+        const closeBtn = document.querySelector('.zoom-modal-close');
+        const galleryImgs = document.querySelectorAll('.gallery-img');
+
+        if (!modal || !modalImg) return;
+
+        // Open modal on image click
+        galleryImgs.forEach(img => {
+            img.addEventListener('click', () => {
+                const highResSrc = img.getAttribute('data-zoom-src') || img.getAttribute('src');
+                const altText = img.getAttribute('alt') || 'Zoomed View';
+                
+                modalImg.setAttribute('src', highResSrc);
+                modalImg.setAttribute('alt', altText);
+                
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+            });
+        });
+
+        // Close modal helper
+        const closeModal = () => {
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+            // Clear source after transition to avoid flicker on reopen
+            setTimeout(() => {
+                if (!modal.classList.contains('active')) {
+                    modalImg.setAttribute('src', '');
+                }
+            }, 300);
+        };
+
+        // Close when clicking the close button
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModal);
+        }
+
+        // Close when clicking outside the image (tapping background)
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target === modal.querySelector('.zoom-modal-content-wrapper')) {
+                closeModal();
+            }
+        });
+
+        // Close on Escape key press
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    };
+
+    document.addEventListener('DOMContentLoaded', initZoomModal);
+    document.addEventListener('astro:page-load', initZoomModal);
+</script>
+</Layout>
